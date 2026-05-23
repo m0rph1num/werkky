@@ -1,0 +1,1736 @@
+/* Подключение шрифта Manrope */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+
+/* Root переменные */
+:root {
+  --bg-base: #0a0a0f;
+  --bg-surface-solid: #13131a;
+  --border-solid: #22222c;
+  --accent: #8b5cf6;
+  --accent-hover: #7c3aed;
+  --text-primary: #ededf0;
+  --text-secondary: #9ca3af;
+  --text-tertiary: #6b7280;
+
+  --radius-sm: 12px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --radius-full: 40px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+
+  --transition: 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  user-select: text;
+  cursor: text;
+}
+
+/* Убираем текстовый курсор у всех элементов, кроме инпутов */
+button,
+div,
+span,
+label,
+.settings-chip,
+.settings-wish,
+.day-checkbox,
+.nav-btn,
+.export-btn,
+.settings-add-btn {
+  cursor: default;
+}
+
+/* Для кликабельных элементов оставляем pointer */
+button,
+.nav-btn,
+.export-btn,
+.settings-add-btn,
+.day-checkbox {
+  cursor: pointer;
+}
+
+/* ОБЫЧНЫЙ ПЛАВНЫЙ СКРОЛЛ (без магнитного) */
+.app {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+}
+
+/* Стилизация скроллбара */
+.app::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app::-webkit-scrollbar-track {
+  background: var(--bg-surface-solid);
+  border-radius: var(--radius-full);
+}
+
+.app::-webkit-scrollbar-thumb {
+  background: var(--border-solid);
+  border-radius: var(--radius-full);
+}
+
+.app::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Контейнер для секций */
+.snap-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Каждая секция — полной высоты, но без принудительной привязки */
+.snap-section {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Стилизация скроллбара внутри секций (если нужно) */
+.snap-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.snap-section::-webkit-scrollbar-track {
+  background: var(--bg-surface-solid);
+  border-radius: var(--radius-full);
+}
+
+.snap-section::-webkit-scrollbar-thumb {
+  background: var(--border-solid);
+  border-radius: var(--radius-full);
+}
+
+.snap-section::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Для Firefox */
+.snap-section {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-solid) var(--bg-surface-solid);
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "Manrope", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* Убираем стрелки у number input */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ========== СЕКЦИЯ 1 ========== */
+.section-one {
+  height: 100%;
+  padding: 48px 120px;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-one .header {
+  width: 100%;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+/* Логотип */
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Группа навигации */
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Кнопки навигации (назад/вперед) */
+.nav-btn {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 18px;
+  transition: var(--transition);
+}
+
+.nav-btn:hover {
+  border-color: var(--accent);
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--accent);
+}
+
+/* Текущий месяц */
+.current-month {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: 8px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 140px;
+  text-align: center;
+}
+
+/* Кнопка экспорта */
+.export-btn {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.export-btn:hover {
+  border-color: var(--accent);
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--text-primary); /* Явно указываем, что цвет не меняется */
+}
+
+/* Эффект клика */
+.export-btn:active {
+  transform: scale(0.96);
+}
+
+/* ========== БЛОК НАСТРОЕК ========== */
+.settings-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  color: var(--text-primary);
+}
+
+.settings-panel {
+  flex: 1;
+  width: 100%;
+  background: rgba(19, 19, 26, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Группа настроек */
+.settings-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Подзаголовки */
+.settings-subtitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  color: var(--text-primary);
+}
+
+/* Горизонтальный ряд для параметров */
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Карточка параметра */
+.settings-card {
+  flex: 1;
+  min-width: 140px;
+  background: rgba(10, 10, 15, 0.6);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  transition: var(--transition);
+}
+
+.settings-card:hover {
+  background: rgba(19, 19, 26, 0.8);
+}
+
+.settings-card__label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+}
+
+/* Контейнер для значения + единицы измерения */
+.settings-card__value {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+
+/* Инпут — ширина в символах (ch) */
+.settings-edit {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 700;
+  font-family: "Manrope", monospace;
+  width: 3ch;
+  min-width: 3ch;
+  max-width: 6ch;
+  padding: 0;
+  outline: none;
+  text-align: left;
+}
+
+/* Единицы измерения */
+.settings-card__unit {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  margin-left: 0;
+}
+
+/* Запрещённые дни — сетка чекбоксов */
+.days-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: 4px;
+}
+
+.day-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.day-checkbox:hover {
+  border-color: #ef4444;
+}
+
+.day-checkbox input {
+  display: none;
+}
+
+.day-checkbox.active {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.15);
+  color: #fca5a5;
+}
+
+.day-checkbox.active:hover {
+  background: rgba(248, 113, 113, 0.25);
+  border-color: #ef4444;
+  color: #fecaca;
+}
+
+/* Список плашек (сотрудники и пожелания) */
+.settings-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Плашка сотрудника */
+.settings-chip {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: var(--transition);
+  cursor: default;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.settings-chip:hover {
+  border-color: var(--accent);
+}
+
+/* Плашка пожелания */
+.settings-wish {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: 8px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: var(--transition);
+  cursor: default;
+  height: 40px;
+}
+
+.settings-wish:hover {
+  border-color: var(--accent);
+}
+
+.settings-wish__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.settings-wish__text {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Кнопка плюс */
+.settings-add-btn {
+  background: transparent;
+  border: 1px dashed var(--border-solid);
+  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.settings-add-btn:hover {
+  border-color: var(--accent);
+  border-style: solid;
+  color: var(--accent);
+}
+
+/* ========== СЕКЦИЯ 2 ========== */
+.section-two {
+  height: 100%;
+  padding: 48px 120px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.calendar-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.calendar-panel {
+  flex: 1;
+  width: 100%;
+  background: rgba(19, 19, 26, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Контейнер с сеткой календаря (только горизонтальный скролл) */
+.calendar-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Стилизация горизонтального скроллбара */
+.calendar-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.calendar-scroll::-webkit-scrollbar-track {
+  background: var(--bg-surface-solid);
+  border-radius: var(--radius-full);
+}
+
+.calendar-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-solid);
+  border-radius: var(--radius-full);
+}
+
+.calendar-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Сетка календаря */
+.calendar-grid {
+  display: table;
+  width: max-content;
+  border-collapse: collapse;
+}
+
+.calendar-header {
+  display: table-row;
+}
+
+.calendar-row {
+  display: table-row;
+}
+
+/* Ячейка универсальная */
+.calendar-cell {
+  display: table-cell;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: 0;
+  text-align: center;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+/* Ячейка заголовка (дни) */
+.calendar-cell--header {
+  width: 55px;
+  height: 55px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(10, 10, 15, 0.6);
+}
+
+/* Ячейка "Сотрудник" в заголовке */
+.calendar-cell--employee-header {
+  height: 55px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(10, 10, 15, 0.6);
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+}
+
+/* Ячейка сотрудника (первая колонка) */
+.calendar-cell--employee {
+  height: 55px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+}
+
+/* Ячейка смены — анимация */
+.calendar-cell--shift {
+  width: 55px;
+  height: 55px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.calendar-cell--shift:active {
+  transform: scale(0.95);
+}
+
+/* Цвета смен (пастельные) */
+.shift-day {
+  background: rgba(139, 92, 246, 0.25);
+  color: #c4b5fd;
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+.shift-day:hover {
+  background: rgba(139, 92, 246, 0.4);
+  transform: scale(1.02);
+}
+
+.shift-night {
+  background: rgba(59, 130, 246, 0.25);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.shift-night:hover {
+  background: rgba(59, 130, 246, 0.4);
+  transform: scale(1.02);
+}
+
+.shift-promo {
+  background: rgba(16, 185, 129, 0.25);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.shift-promo:hover {
+  background: rgba(16, 185, 129, 0.4);
+  transform: scale(1.02);
+}
+
+.shift-off {
+  background: rgba(107, 114, 128, 0.2);
+  color: #9ca3af;
+  border-color: rgba(107, 114, 128, 0.3);
+}
+
+.shift-off:hover {
+  background: rgba(107, 114, 128, 0.3);
+  transform: scale(1.02);
+}
+
+/* Компактный блок инструкции */
+.calendar-instruction {
+  background: rgba(10, 10, 15, 0.4);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.calendar-instruction__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.calendar-instruction__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.calendar-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.calendar-legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.calendar-legend__dot--day {
+  background: #8b5cf6;
+  opacity: 0.7;
+}
+
+.calendar-legend__dot--night {
+  background: #3b82f6;
+  opacity: 0.7;
+}
+
+.calendar-legend__dot--promo {
+  background: #10b981;
+  opacity: 0.7;
+}
+
+.calendar-legend__dot--off {
+  background: #6b7280;
+  opacity: 0.5;
+}
+
+.calendar-instruction__footer {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+/* ========== МОДАЛКИ ========== */
+
+/* Оверлей модалки — центрирование + блюр */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay--closing {
+  animation: fadeOut 0.2s ease forwards;
+}
+
+/* Сама модалка — центрируется через родителя */
+.modal {
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-md);
+  width: 480px;
+  max-width: 90%;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+  animation: modalSlideIn 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  position: relative;
+}
+
+.modal--large {
+  width: 560px;
+}
+
+.modal--closing {
+  animation: modalSlideOut 0.2s ease forwards;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+/* Хедер модалки */
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 24px 0 24px;
+  margin-bottom: 8px;
+}
+
+.modal__title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.modal__close {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  line-height: 1;
+  transition: var(--transition);
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+}
+
+.modal__close:hover {
+  color: var(--accent);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+/* Тело модалки */
+.modal__body {
+  padding: 8px 24px 0 24px;
+}
+
+.modal__field {
+  margin-bottom: 20px;
+}
+
+.modal__label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* Кастомные инпуты и селекты */
+.modal__input,
+.modal__select {
+  width: 100%;
+  background: var(--bg-base);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.modal__input:focus,
+.modal__select:focus {
+  border-color: var(--accent);
+}
+
+.modal__select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.modal__select:hover {
+  border-color: var(--accent);
+}
+
+/* Подсказка */
+.modal__hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 6px;
+}
+
+/* Опции смен (радио-кнопки) */
+.modal__shift-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal__shift-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.modal__shift-option:hover {
+  border-color: var(--accent);
+}
+
+.modal__shift-option--active {
+  border-color: var(--accent);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.modal__shift-option input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.modal__shift-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.modal__shift-desc {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* Футер модалки */
+.modal__footer {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  padding: 20px 24px 24px 24px;
+  border-top: 1px solid var(--border-solid);
+  margin-top: 16px;
+}
+
+/* Кнопки модалки */
+.modal__btn {
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.modal__btn--cancel {
+  background: transparent;
+  border: 1px solid var(--border-solid);
+  color: var(--text-secondary);
+}
+
+.modal__btn--cancel:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.modal__btn--submit {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--text-primary);
+  transition: var(--transition);
+  font-weight: 600;
+}
+
+.modal__btn--submit:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--text-primary);
+  transform: scale(1.02);
+}
+
+.modal__btn--submit:active {
+  transform: scale(0.98);
+}
+
+.modal__btn--submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Экспорт опции (радио-кнопки выбора типа экспорта) */
+.modal__export-options {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.modal__export-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.modal__export-option:hover {
+  border-color: var(--accent);
+}
+
+.modal__export-option--active {
+  border-color: var(--accent);
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--accent);
+}
+
+.modal__export-option input {
+  display: none;
+}
+
+/* Диапазон дат */
+.modal__date-range {
+  display: flex;
+  gap: 12px;
+}
+
+.modal__date-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal__date-label {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* Кастомный селект (обёртка для красивого селекта) */
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  padding: 12px 40px 12px 16px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.custom-select select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.custom-select select:hover {
+  border-color: var(--accent);
+}
+
+.custom-select__arrow {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.custom-select select:hover + .custom-select__arrow,
+.custom-select select:focus + .custom-select__arrow {
+  color: var(--accent);
+}
+
+/* Кнопка построения графика */
+.build-btn {
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: var(--space-2);
+  width: auto;
+  align-self: flex-end;
+  letter-spacing: 0.3px;
+}
+
+.build-btn:hover {
+  background: var(--accent-hover);
+  transform: scale(0.99);
+}
+
+.build-btn:active {
+  transform: scale(0.98);
+}
+
+/* Кнопка удаления в плашках */
+.settings-chip__remove {
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 8px;
+  padding: 0 4px;
+  transition: var(--transition);
+  border-radius: var(--radius-full);
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-chip__remove:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Фиксы для календаря */
+.calendar-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.calendar-cell--header,
+.calendar-cell--shift {
+  flex-shrink: 0;
+}
+
+.calendar-grid {
+  min-width: max-content;
+}
+
+/* Скрытый блок для экспорта */
+.export-hidden {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  z-index: -1;
+}
+
+/* Блокировка скролла body при открытой модалке */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Кастомный дропдаун */
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.custom-dropdown__trigger {
+  width: 100%;
+  background: var(--bg-base);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.custom-dropdown__trigger:hover {
+  border-color: var(--accent);
+}
+
+.custom-dropdown__arrow {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  transition: var(--transition);
+}
+
+.custom-dropdown__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  margin-top: 4px;
+  z-index: 10;
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.custom-dropdown__menu::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-dropdown__item {
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-secondary);
+}
+
+.custom-dropdown__item:hover {
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--accent);
+}
+
+/* Кастомные радио-кнопки */
+.modal__custom-radio {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-solid);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.modal__custom-radio--active {
+  border-color: var(--accent);
+}
+
+.modal__custom-radio__dot {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.modal__shift-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.modal__shift-option:hover {
+  border-color: var(--accent);
+}
+
+.modal__shift-option--active {
+  border-color: var(--accent);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.modal__date-hint {
+  font-size: 13px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+/* ========== КОМПАКТНАЯ СЕТКА ПОЖЕЛАНИЙ ========== */
+.wishes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-2);
+}
+
+.wish-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  transition: var(--transition);
+}
+
+.wish-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.wish-card__avatar {
+  width: 36px;
+  height: 36px;
+  background: rgba(139, 92, 246, 0.15);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.wish-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.wish-card__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wish-card__period {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wish-card__type {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.wish-card__icon {
+  font-size: 12px;
+}
+
+.wish-card__remove {
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-full);
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.wish-card__remove:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Цвета типов пожеланий */
+.wish-off .wish-card__type {
+  background: rgba(107, 114, 128, 0.2);
+  color: #9ca3af;
+}
+
+.wish-day .wish-card__type {
+  background: rgba(139, 92, 246, 0.15);
+  color: #c4b5fd;
+}
+
+.wish-night .wish-card__type {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+}
+
+.wishes-add-btn {
+  background: transparent;
+  border: 1px dashed var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wishes-add-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(139, 92, 246, 0.05);
+}
+
+.wish-only-day .wish-card__type {
+  background: rgba(139, 92, 246, 0.25);
+  color: #c4b5fd;
+}
+
+.wish-only-night .wish-card__type {
+  background: rgba(59, 130, 246, 0.25);
+  color: #93c5fd;
+}
+
+.modal__info {
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--accent);
+  text-align: center;
+}
+
+/* Промо-смена (зелёная) */
+.shift-promo {
+  background: rgba(16, 185, 129, 0.25);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.shift-promo:hover {
+  background: rgba(16, 185, 129, 0.4);
+  transform: scale(1.02);
+}
+
+.calendar-legend__dot--promo {
+  background: #10b981;
+  opacity: 0.7;
+}
+
+/* ========== СЕКЦИЯ 3 (Мемчики + Футер) ========== */
+.section-three {
+  height: 100%;
+  padding: 48px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  overflow-y: auto;
+}
+
+/* Блок мемчиков */
+.memes-block {
+  flex-shrink: 0;
+}
+
+.memes-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  color: var(--text-primary);
+}
+
+.memes-panel {
+  width: 100%;
+  background: rgba(19, 19, 26, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+/* Горизонтальный скролл для мемов - стилизованный как в календаре */
+.memes-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  padding-bottom: 16px;
+}
+
+/* Стилизованный скроллбар - как в календаре */
+.memes-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.memes-scroll::-webkit-scrollbar-track {
+  background: var(--bg-surface-solid);
+  border-radius: var(--radius-full);
+}
+
+.memes-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-solid);
+  border-radius: var(--radius-full);
+}
+
+.memes-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Для Firefox */
+.memes-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-solid) var(--bg-surface-solid);
+}
+
+/* ГАРАНТИРУЕМ, что контент не помещается */
+.memes-grid {
+  display: flex;
+  gap: var(--space-3);
+  min-width: max-content; /* Ключевое свойство! */
+  width: max-content; /* Заставляем контент быть шире контейнера */
+}
+
+.memes-grid {
+  display: flex;
+  gap: var(--space-3);
+  min-width: min-content;
+}
+
+/* Карточка мема */
+.meme-card {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.meme-card:hover {
+  border-color: var(--accent);
+}
+
+.meme-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.meme-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  opacity: 0;
+}
+
+.meme-card:hover .meme-remove {
+  opacity: 1;
+}
+
+.meme-remove:hover {
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  border-color: #ef4444;
+}
+
+/* Кнопка добавления мема */
+.meme-add-btn {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  background: transparent;
+  border: 1px dashed var(--border-solid);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.meme-add-btn:hover {
+  border-color: var(--accent);
+  border-style: solid;
+  color: var(--accent);
+  background: rgba(139, 92, 246, 0.05);
+}
+
+/* Футер */
+.footer {
+  background: rgba(19, 19, 26, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.footer-content {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.footer-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer-logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+}
+
+.footer-copyright {
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
+.footer-text-line {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.footer-link {
+  display: inline-block;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 6px 0;
+  transition: var(--transition);
+  width: fit-content;
+}
+
+.footer-link:hover {
+  color: var(--accent-hover);
+  transform: translateX(2px);
+}
+
+.footer-question {
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.footer-image {
+  flex-shrink: 0;
+  width: 256px;
+  height: 256px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-solid);
+}
+
+.footer-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Drag & Drop зона */
+.drag-drop-area {
+  border: 2px dashed var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--bg-base);
+}
+
+.drag-drop-area.drag-active {
+  border-color: var(--accent);
+  background: rgba(139, 92, 246, 0.05);
+}
+
+.drag-drop-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.drag-drop-icon {
+  font-size: 48px;
+}
+
+.drag-drop-content p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.drag-drop-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+  .section-three {
+    padding: 32px 24px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+  }
+
+  .footer-image {
+    width: 100px;
+    height: 100px;
+  }
+
+  .meme-card,
+  .meme-add-btn {
+    width: 150px;
+    height: 150px;
+  }
+}

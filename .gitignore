@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+
+# Build output
+dist/
+build/
+.out/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cache
+.cache/
+.parcel-cache/
+*.tsbuildinfo
+
+# Temp files
+tmp/
+temp/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Local storage (если сохраняешь данные локально)
+*.local.json
+*.local.js
+
+# Coverage
+coverage/
+.nyc_output/
